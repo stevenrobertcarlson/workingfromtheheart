@@ -132,5 +132,67 @@
    "feeling-stuck-in-life",
    "how-to-let-go-of-shame"
   ]
+ },
+ {
+  "slug": "how-to-let-go-of-shame",
+  "title": "How to Let Go of Shame",
+  "desc": "A plain guide to letting go of shame: why fighting it keeps it in place, and a simple practice to try now.",
+  "h2": "How do I let go of shame?",
+  "release": [
+   "https://youtu.be/GiDas1RxmS0",
+   "How to Let Go of Shame"
+  ],
+  "pills": [
+   "feeling-stuck-in-life",
+   "spiraling-thoughts",
+   "walking-on-eggshells"
+  ],
+  "add_to": [
+   "guilty-for-resting",
+   "how-to-let-go-of-anxiety",
+   "i-dont-recognize-myself"
+  ],
+  "home_pill": null
+ },
+ {
+  "slug": "mental-load",
+  "title": "The Mental Load: How to Put It Down",
+  "desc": "The mental load is the invisible work of keeping everything going. Why it weighs so much, and how to put some of it down.",
+  "h2": "What is the mental load, and how do I lighten it?",
+  "release": [
+   "https://youtu.be/F5YRX6_FhdI",
+   "Mental Load: Carrying It All Yourself"
+  ],
+  "pills": [
+   "i-dont-recognize-myself",
+   "guilty-for-resting"
+  ],
+  "add_to": [
+   "feeling-stuck-in-life",
+   "spiraling-thoughts",
+   "walking-on-eggshells"
+  ],
+  "home_pill": "\"I carry the mental load.\""
+ },
+ {
+  "slug": "why-do-i-care-what-people-think",
+  "title": "Why Do I Care So Much What People Think?",
+  "desc": "Why caring what people think takes over, and a simple way to let go of needing approval without caring less about people.",
+  "h2": "Why do I care so much what people think?",
+  "release": [
+   "https://youtu.be/H7jKNEq3B4k",
+   "I Need to Prove Myself"
+  ],
+  "pills": [
+   "i-dont-recognize-myself",
+   "guilty-for-resting",
+   "how-to-let-go-of-anxiety"
+  ],
+  "add_to": [
+   "mental-load",
+   "spiraling-thoughts",
+   "walking-on-eggshells"
+  ],
+  "home_pill": "\"I worry what people think.\""
  }
 ]

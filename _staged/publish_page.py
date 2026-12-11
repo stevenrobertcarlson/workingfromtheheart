@@ -34,4 +34,12 @@ for t in m['add_to']:
     i = x.index('<nav aria-label="Related questions"'); j = x.index('</nav>', i)
     x = x[:j] + pill.format(s=slug, l=m['h2']) + x[j:]
     open(p, 'w', encoding='utf-8').write(x)
+# 5. home page pill (only for pages with a home_pill label), placed before the spiraling-thoughts pill
+if m.get('home_pill'):
+    hp = f'{repo}/index.html'
+    hx = open(hp, encoding='utf-8').read()
+    anchor = '<a class="pill" href="/questions/spiraling-thoughts/"'
+    assert hx.count(anchor) == 1 and f'/questions/{slug}/' not in hx
+    hpill = ('<a class="pill" href="/questions/' + slug + '/" style="background:#fff;color:#0f4c5c;border:1px solid #b0bec5;border-radius:32px;padding:16px 28px;font-size:22px;font-weight:500">' + m['home_pill'] + '</a> ')
+    open(hp, 'w', encoding='utf-8').write(hx.replace(anchor, hpill + anchor))
 print('applied', slug, day)
