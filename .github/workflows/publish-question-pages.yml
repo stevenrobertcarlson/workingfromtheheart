@@ -1,0 +1,26 @@
+name: Publish scheduled question pages
+on:
+  schedule:
+    - cron: '30 17 * * *'   # 9:30 a.m. Pacific in winter (10:30 a.m. in summer time)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: publish-question-pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/checkout@v4
+        with: { ref: staging, path: stg }
+      - id: run
+        run: python3 stg/_staged/run_schedule.py stg/_staged
+      - name: Commit and push
+        if: steps.run.outputs.published != ''
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add questions faq sitemap.xml
+          git commit -m "Publish question pages: ${{ steps.run.outputs.published }}"
+          git push origin main
