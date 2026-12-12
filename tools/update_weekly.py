@@ -7,7 +7,7 @@ Usage, from the repo root:
 tools/weekly.json holds, for each week:
   call:      title, date, excerpt, url
   release:   title, excerpt, thumb, url
-             excerpt = the blurb under "This week:", about as long as the lede on the
+             excerpt = the italic blurb under "This week:", about as long as the lede on the
              release landing page (20 to 25 words)
              thumb = this week's Heartbeat thumbnail: a Vimeo thumbnail URL, or a local
              file given with --release-thumb (saved as assets/release-thumb.jpg)
@@ -29,7 +29,7 @@ TILE = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:col
 <a href="{url}" style="display:block"><img src="{img}" width="1280" height="720" alt="{alt}" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">{heading}</a></h3>
 <p style="margin:10px 0 0;font-size:19px">This week: <strong>{title}</strong></p>
-<p style="margin:10px 0 0;font-size:19px;color:#555">{excerpt}</p>
+<p style="margin:10px 0 0;font-size:19px;color:#555;font-style:italic">{excerpt}</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
 
