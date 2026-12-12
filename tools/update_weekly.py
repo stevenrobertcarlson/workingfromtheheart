@@ -76,7 +76,7 @@ def main():
     call_html = TILE.format(
         url=e(call["url"]), img=f"/assets/call-hero.jpg?v={call['date']}",
         alt=e(f"Weekly Live Call, {full}: {call['title']}"),
-        heading="A support call every Friday",
+        heading="A live call every Friday",
         title=e(call['title']), excerpt=e(call['excerpt']),
         cta="Get the link")
     if a.release_thumb:
@@ -88,7 +88,7 @@ def main():
     rel_html = TILE.format(
         url=e(rel["url"]), img=e(rel_img),
         alt=e(f"Guided release: {rel['title']}"),
-        heading="A release every Tuesday",
+        heading="A recorded release on Tuesdays",
         title=e(rel['title']), excerpt=e(rel['excerpt']),
         cta="Get this week's release")
     hb = data["heartbeat"]
