@@ -5,8 +5,10 @@ Usage, from the repo root:
   python3 tools/update_weekly.py [--release-thumb PATH] [--call-hero PATH]
 
 tools/weekly.json holds, for each week:
-  call:      title, date, excerpt (one short line), url
-  release:   title, excerpt (one short line), thumb, url
+  call:      title, date, excerpt, url
+  release:   title, excerpt, thumb, url
+             excerpt = the blurb under "This week:", about as long as the lede on the
+             release landing page (20 to 25 words)
              thumb = this week's Heartbeat thumbnail: a Vimeo thumbnail URL, or a local
              file given with --release-thumb (saved as assets/release-thumb.jpg)
   heartbeat: support_calls, releases (published posts in the Weekly Call Library and
@@ -26,16 +28,15 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 TILE = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <a href="{url}" style="display:block"><img src="{img}" width="1280" height="720" alt="{alt}" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">{heading}</a></h3>
-<p style="margin:0;font-size:19px;color:#555">{boiler}</p>
-<p style="margin:0;font-size:19px">{excerpt}</p>
+<p style="margin:10px 0 0;font-size:19px">This week: <strong>{title}</strong></p>
+<p style="margin:10px 0 0;font-size:19px;color:#555">{excerpt}</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
 
 HEARTBEAT = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <a href="{url}" style="display:block"><img src="/assets/heartbeat-shot.jpg" width="1280" height="720" alt="The Heartbeat member library" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">Heartbeat</a></h3>
-<p style="margin:0;font-size:19px;color:#555">The member library, for the days between Fridays.</p>
-<p style="margin:0;font-size:19px">Currently <strong>{calls} support calls</strong> and <strong>{releases} releases</strong>.</p>
+<p style="margin:10px 0 0;font-size:19px">Currently <strong>{calls} support calls</strong> and <strong>{releases} recorded releases</strong>.</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">About Heartbeat</a>
 </div>"""
 
@@ -76,8 +77,7 @@ def main():
         url=e(call["url"]), img=f"/assets/call-hero.jpg?v={call['date']}",
         alt=e(f"Weekly Live Call, {full}: {call['title']}"),
         heading="A support call every Friday",
-        boiler="Come live and let go of what's weighing on you, with the group.",
-        excerpt=f"This week: <strong>{e(call['title'])}</strong>. {e(call['excerpt'])}",
+        title=e(call['title']), excerpt=e(call['excerpt']),
         cta="Get the link")
     if a.release_thumb:
         rel_img = f"/assets/release-thumb.jpg?v={datetime.date.today().isoformat()}"
@@ -89,8 +89,7 @@ def main():
         url=e(rel["url"]), img=e(rel_img),
         alt=e(f"Guided release: {rel['title']}"),
         heading="A release every Tuesday",
-        boiler="A short guided release in your inbox, to let one thing go.",
-        excerpt=f"This week: <strong>{e(rel['title'])}</strong>. {e(rel['excerpt'])}",
+        title=e(rel['title']), excerpt=e(rel['excerpt']),
         cta="Get this week's release")
     hb = data["heartbeat"]
     hb_html = HEARTBEAT.format(
