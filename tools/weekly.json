@@ -1,11 +1,19 @@
 {
-  "release": {
-    "title": "Opening to Opportunity",
-    "url": "https://release.workingfromtheheart.com/"
-  },
   "call": {
     "title": "Stuck in a Life You Can't Leave",
     "date": "2026-12-11",
+    "excerpt": "The obligations that box you in, and the anger you think you shouldn't feel.",
     "url": "https://support.workingfromtheheart.com/"
+  },
+  "release": {
+    "title": "Opening to Opportunity",
+    "excerpt": "Let go of the lack hiding inside the wanting, and open to having.",
+    "thumb": "https://i.vimeocdn.com/video/2110372563-3b9abe05bcae7e6c8849a5820a358d61628b206b3faba9d64db037dba0d74bbb-d_1280x720?region=us",
+    "url": "https://release.workingfromtheheart.com/"
+  },
+  "heartbeat": {
+    "support_calls": 55,
+    "releases": 63,
+    "url": "https://heartbeat.workingfromtheheart.com/plan-subscription"
   }
 }
