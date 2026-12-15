@@ -36,7 +36,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 TILE = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <a href="{url}" style="display:block"><img loading="lazy" src="{img}" width="1280" height="720" alt="{alt}" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">{heading}</a></h3>
-<p style="margin:10px 0 0;font-size:19px">This week: <strong>{title}</strong></p>
+<p style="margin:10px 0 0;font-size:19px">{label} <strong>{title}</strong></p>
 <p style="margin:10px 0 0;font-size:19px;color:#555;font-style:italic">{excerpt}</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
@@ -63,7 +63,7 @@ def replace_block(text, name, new):
 
 CALL_LINK = '<a class="card-link" href="https://support.workingfromtheheart.com/"'
 Q_START, Q_END = "<!-- call-topic:start -->", "<!-- call-topic:end -->"
-Q_LINE = '<p style="margin:14px 0 0">Current topic: <strong>{title}</strong></p>'
+Q_LINE = '<p style="margin:14px 0 0">Current topic: <em>{title}</em></p>'
 
 
 def update_questions(call):
@@ -114,7 +114,7 @@ def main():
     call_html = TILE.format(
         url=e(call["url"]), img=f"/assets/call-hero.jpg?v={call['date']}",
         alt=e(f"Weekly Live Call, {full}: {call['title']}"),
-        heading="A live call every Friday",
+        heading="A live call every Friday", label="Current topic:",
         title=e(call['title']), excerpt=e(call['excerpt']),
         cta="Get the link")
     if a.release_thumb:
@@ -126,7 +126,7 @@ def main():
     rel_html = TILE.format(
         url=e(rel["url"]), img=e(rel_img),
         alt=e(f"Guided release: {rel['title']}"),
-        heading="A recorded release on Tuesdays",
+        heading="A recorded release on Tuesdays", label="This week:",
         title=e(rel['title']), excerpt=e(rel['excerpt']),
         cta="Get this week's release")
     hb = data["heartbeat"]
