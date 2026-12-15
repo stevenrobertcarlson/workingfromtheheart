@@ -2,7 +2,7 @@
 """Update the homepage's weekly tiles from tools/weekly.json.
 
 Usage, from the repo root:
-  python3 tools/update_weekly.py [--release-thumb PATH] [--call-hero PATH]
+  python3 tools/update_weekly.py [--release-thumb PATH] [--call-hero PATH] [--support PATH]
   python3 tools/update_weekly.py --questions-only
 
 tools/weekly.json holds, for each week:
@@ -25,7 +25,9 @@ question page, from call.title. Run it on Wednesday, when the Friday topic is ch
 line stays up after the call, naming the most recent one, until the next topic is set.
 Question pages keep their dateModified and sitemap lastmod: a new topic is not a
 significant update to the page.
---questions-only  update the question pages and leave the homepage and sitemap alone
+--support PATH    the checked-out support repo; writes the same line under the heading of
+                  support.workingfromtheheart.com. Push that repo too.
+--questions-only  leave the homepage and sitemap alone
 """
 import argparse, datetime, html, json, pathlib, re, shutil, sys
 
@@ -87,14 +89,30 @@ def update_questions(call):
     print(f"Question pages: {len(pages)} show '{call['title']}'")
 
 
+def update_support(call, repo):
+    """Write the current call topic into the support landing page (a separate repo)."""
+    page = pathlib.Path(repo) / "index.html"
+    t = page.read_text()
+    if t.count(Q_START) != 1 or t.count(Q_END) != 1:
+        sys.exit(f"{page}: call-topic markers not found; support page not changed")
+    block = Q_START + Q_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
+    page.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: block, t, flags=re.S))
+    print(f"Support page shows '{call['title']}'; push the support repo")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release-thumb")
     ap.add_argument("--call-hero")
+    ap.add_argument("--support")
     ap.add_argument("--questions-only", action="store_true")
     a = ap.parse_args()
     data = json.loads((ROOT / "tools/weekly.json").read_text())
     update_questions(data["call"])
+    if a.support:
+        update_support(data["call"], a.support)
+    else:
+        print("Support page NOT updated: pass --support PATH when the topic changes")
     if a.questions_only:
         return
     rel, call = data["release"], data["call"]
