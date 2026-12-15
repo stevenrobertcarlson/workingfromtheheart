@@ -25,7 +25,7 @@ question page, from call.title. Run it on Wednesday, when the Friday topic is ch
 line stays up after the call, naming the most recent one, until the next topic is set.
 Question pages keep their dateModified and sitemap lastmod: a new topic is not a
 significant update to the page.
---support PATH    the checked-out support repo; writes the same line above "Get the replay" on
+--support PATH    the checked-out support repo; writes the title, larger, above "Get the replay" on
                   support.workingfromtheheart.com. Push that repo too.
 --questions-only  leave the homepage and sitemap alone
 """
@@ -67,6 +67,11 @@ CALL_LINK = '<a class="card-link" href="https://support.workingfromtheheart.com/
 Q_START, Q_END = "<!-- call-topic:start -->", "<!-- call-topic:end -->"
 Q_LINE = '<p style="margin:14px 0 0">This week: <em>{title}</em></p>'
 
+# Larger on the support page, where the title is the focus. Not bold: bold read as a link.
+S_LINE = ('<p style="margin:0;font-size:18px;color:#555">This week:</p>'
+          '<p style="margin:6px 0 0;font-size:clamp(28px,4vw,36px);line-height:1.2;font-weight:500;'
+          'font-style:italic;letter-spacing:-0.01em;color:#0f4c5c;text-wrap:balance">{title}</p>')
+
 
 def update_questions(call):
     """Write the current call topic into every question page."""
@@ -95,7 +100,7 @@ def update_support(call, repo):
     t = page.read_text()
     if t.count(Q_START) != 1 or t.count(Q_END) != 1:
         sys.exit(f"{page}: call-topic markers not found; support page not changed")
-    block = Q_START + Q_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
+    block = Q_START + S_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
     page.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: block, t, flags=re.S))
     print(f"Support page shows '{call['title']}'; push the support repo")
 
