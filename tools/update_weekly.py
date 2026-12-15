@@ -3,6 +3,7 @@
 
 Usage, from the repo root:
   python3 tools/update_weekly.py [--release-thumb PATH] [--call-hero PATH]
+  python3 tools/update_weekly.py --questions-only
 
 tools/weekly.json holds, for each week:
   call:      title, date, excerpt, url
@@ -18,6 +19,13 @@ tools/weekly.json holds, for each week:
                  so the title and date stay in frame, and saved as assets/call-hero.jpg
 Then it rewrites the three tiles between their weekly markers in index.html and sets
 today's date on the homepage's dateModified and its sitemap lastmod.
+
+It also writes "Current topic: {title}" into the "Not ready to book?" section of every
+question page, from call.title. Run it on Wednesday, when the Friday topic is chosen. The
+line stays up after the call, naming the most recent one, until the next topic is set.
+Question pages keep their dateModified and sitemap lastmod: a new topic is not a
+significant update to the page.
+--questions-only  update the question pages and leave the homepage and sitemap alone
 """
 import argparse, datetime, html, json, pathlib, re, shutil, sys
 
@@ -53,12 +61,42 @@ def replace_block(text, name, new):
     return pat.sub(lambda m: m.group(1) + new + m.group(2), text)
 
 
+CALL_LINK = '<a class="card-link" href="https://support.workingfromtheheart.com/"'
+Q_START, Q_END = "<!-- call-topic:start -->", "<!-- call-topic:end -->"
+Q_LINE = '<p style="margin:14px 0 0">Current topic: <strong>{title}</strong></p>'
+
+
+def update_questions(call):
+    """Write the current call topic into every question page."""
+    if not call["title"].strip():
+        sys.exit("weekly.json: call.title is blank; nothing changed")
+    block = Q_START + Q_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
+    pages = sorted((ROOT / "questions").glob("*/index.html"))
+    out = {}
+    for page in pages:
+        t = page.read_text()
+        if t.count(Q_START) == 1 and t.count(Q_END) == 1:
+            t = re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: block, t, flags=re.S)
+        elif Q_START not in t and Q_END not in t and t.count(CALL_LINK) == 1:
+            t = t.replace(CALL_LINK, block + CALL_LINK)   # a page new since the last run
+        else:
+            sys.exit(f"{page}: can't find where the call topic goes; no question page changed")
+        out[page] = t
+    for page, t in out.items():
+        page.write_text(t)
+    print(f"Question pages: {len(pages)} show '{call['title']}'")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release-thumb")
     ap.add_argument("--call-hero")
+    ap.add_argument("--questions-only", action="store_true")
     a = ap.parse_args()
     data = json.loads((ROOT / "tools/weekly.json").read_text())
+    update_questions(data["call"])
+    if a.questions_only:
+        return
     rel, call = data["release"], data["call"]
 
     if a.release_thumb:
