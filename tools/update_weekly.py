@@ -25,7 +25,7 @@ question page, from call.title. Run it on Wednesday, when the Friday topic is ch
 line stays up after the call, naming the most recent one, until the next topic is set.
 Question pages keep their dateModified and sitemap lastmod: a new topic is not a
 significant update to the page.
---support PATH    the checked-out support repo; writes the same line under the heading of
+--support PATH    the checked-out support repo; writes the same line above "Get the replay" on
                   support.workingfromtheheart.com. Push that repo too.
 --questions-only  leave the homepage and sitemap alone
 """
@@ -38,7 +38,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 TILE = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <a href="{url}" style="display:block"><img loading="lazy" src="{img}" width="1280" height="720" alt="{alt}" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">{heading}</a></h3>
-<p style="margin:10px 0 0;font-size:19px">{label} <strong>{title}</strong></p>
+<p style="margin:10px 0 0;font-size:19px">{label} <em>{title}</em></p>
 <p style="margin:10px 0 0;font-size:19px;color:#555;font-style:italic">{excerpt}</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
