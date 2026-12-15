@@ -20,7 +20,7 @@ tools/weekly.json holds, for each week:
 Then it rewrites the three tiles between their weekly markers in index.html and sets
 today's date on the homepage's dateModified and its sitemap lastmod.
 
-It also writes "Current topic: {title}" into the "Not ready to book?" section of every
+It also writes "This week: {title}" into the "Not ready to book?" section of every
 question page, from call.title. Run it on Wednesday, when the Friday topic is chosen. The
 line stays up after the call, naming the most recent one, until the next topic is set.
 Question pages keep their dateModified and sitemap lastmod: a new topic is not a
@@ -39,7 +39,7 @@ TILE = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:col
 <a href="{url}" style="display:block"><img loading="lazy" src="{img}" width="1280" height="720" alt="{alt}" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">{heading}</a></h3>
 <p style="margin:10px 0 0;font-size:19px">{label} <em>{title}</em></p>
-<p style="margin:10px 0 0;font-size:19px;color:#555;font-style:italic">{excerpt}</p>
+<p style="margin:10px 0 0;font-size:17px;color:#555;font-style:italic">{excerpt}</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
 
@@ -65,7 +65,7 @@ def replace_block(text, name, new):
 
 CALL_LINK = '<a class="card-link" href="https://support.workingfromtheheart.com/"'
 Q_START, Q_END = "<!-- call-topic:start -->", "<!-- call-topic:end -->"
-Q_LINE = '<p style="margin:14px 0 0">Current topic: <em>{title}</em></p>'
+Q_LINE = '<p style="margin:14px 0 0">This week: <em>{title}</em></p>'
 
 
 def update_questions(call):
@@ -132,7 +132,7 @@ def main():
     call_html = TILE.format(
         url=e(call["url"]), img=f"/assets/call-hero.jpg?v={call['date']}",
         alt=e(f"Weekly Live Call, {full}: {call['title']}"),
-        heading="A live call every Friday", label="Current topic:",
+        heading="A live call every Friday", label="This week:",
         title=e(call['title']), excerpt=e(call['excerpt']),
         cta="Get the link")
     if a.release_thumb:
