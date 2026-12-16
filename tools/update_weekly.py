@@ -19,6 +19,7 @@ tools/weekly.json holds, for each week:
                  so the title and date stay in frame, and saved as assets/call-hero.jpg
 Then it rewrites the three tiles between their weekly markers in index.html and sets
 today's date on the homepage's dateModified and its sitemap lastmod.
+The same two counts go into "Inside the library" on the Heartbeat page.
 
 It also writes "This week: {title}" into the "Not ready to book?" section of every
 question page, from call.title. Run it on Wednesday, when the Friday topic is chosen. The
@@ -105,6 +106,19 @@ def update_support(call, repo):
     print(f"Support page shows '{call['title']}'; push the support repo")
 
 
+def update_heartbeat_page(hb):
+    """Write the same counts as the home tile into the Heartbeat page."""
+    page = ROOT / "heartbeat/index.html"
+    t = page.read_text()
+    new = (f"<strong>{int(hb['support_calls'])} support calls</strong> and "
+           f"<strong>{int(hb['releases'])} guided releases</strong>")
+    t, n = re.subn(r"(<!-- weekly:counts:start -->).*?(<!-- weekly:counts:end -->)",
+                   lambda m: m.group(1) + new + m.group(2), t, flags=re.S)
+    if n != 1:
+        sys.exit("heartbeat/index.html: weekly:counts markers not found; counts not changed")
+    page.write_text(t)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release-thumb")
@@ -161,6 +175,7 @@ def main():
     t = replace_block(t, "call", call_html)
     t = replace_block(t, "release", rel_html)
     t = replace_block(t, "heartbeat", hb_html)
+    update_heartbeat_page(hb)
     today = datetime.date.today().isoformat()
     t = re.sub(r'("@id": "https://workingfromtheheart.com/", .*?"dateModified": ")\d{4}-\d{2}-\d{2}',
                lambda m: m.group(1) + today, t, count=1)
