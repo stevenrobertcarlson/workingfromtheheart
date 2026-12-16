@@ -19,7 +19,7 @@ tools/weekly.json holds, for each week:
                  so the title and date stay in frame, and saved as assets/call-hero.jpg
 Then it rewrites the three tiles between their weekly markers in index.html and sets
 today's date on the homepage's dateModified and its sitemap lastmod.
-The same two counts go into "Inside the library" on the Heartbeat page.
+The same two counts go into "Inside the library" and "What members get" on the Heartbeat page.
 
 It also writes "This week: {title}" into the "Not ready to book?" section of every
 question page, from call.title. Run it on Wednesday, when the Friday topic is chosen. The
@@ -117,6 +117,11 @@ def update_heartbeat_page(hb):
                    lambda m: m.group(1) + new + m.group(2), t, flags=re.S)
     if n != 1:
         sys.exit("heartbeat/index.html: weekly:counts markers not found; counts not changed")
+    for name, value in (("calls", hb["support_calls"]), ("releases", hb["releases"])):
+        t, n = re.subn(rf"(<!-- weekly:{name}:start -->).*?(<!-- weekly:{name}:end -->)",
+                       lambda m: m.group(1) + str(int(value)) + m.group(2), t, flags=re.S)
+        if n != 1:
+            sys.exit(f"heartbeat/index.html: weekly:{name} markers not found; counts not changed")
     page.write_text(t)
 
 
