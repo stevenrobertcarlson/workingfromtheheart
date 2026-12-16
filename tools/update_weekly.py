@@ -48,7 +48,7 @@ HEARTBEAT = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-directio
 <a href="{url}" style="display:block"><img loading="lazy" src="/assets/heartbeat-door.jpg" width="1440" height="810" alt="An arched door held open, with warm light falling across the floor" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">Heartbeat Membership</a></h3>
 <p style="margin:10px 0 0;font-size:19px"><strong>{calls} support calls</strong> and <strong>{releases} guided releases</strong> so far</p>
-<p style="margin:10px 0 0;font-size:17px;color:#555;font-style:italic">It's two in the morning and something's eating at you. Press play and let go with us. Members help keep the Friday call free.</p>
+<p style="margin:10px 0 0;font-size:17px;color:#555;font-style:italic">It's two in the morning and something's eating at you. Press play and let go with us. Your membership helps keep the Friday call free.</p>
 <a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">About Heartbeat</a>
 </div>"""
 
