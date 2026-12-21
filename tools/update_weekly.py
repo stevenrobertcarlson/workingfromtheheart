@@ -21,8 +21,8 @@ Then it rewrites the three tiles between their weekly markers in index.html and 
 today's date on the homepage's dateModified and its sitemap lastmod.
 The same two counts go into "Inside the library" and "What members get" on the Heartbeat page.
 
-It also writes "This week: {title}" into the "Not ready to book?" section of every
-question page, from call.title. Run it on Wednesday, when the Friday topic is chosen. The
+It also writes "This week: {title}" into the Friday call section of every
+question page and onto the Friday call page (/friday-call/), from call.title. Run it on Wednesday, when the Friday topic is chosen. The
 line stays up after the call, naming the most recent one, until the next topic is set.
 Question pages keep their dateModified and sitemap lastmod: a new topic is not a
 significant update to the page.
@@ -93,6 +93,12 @@ def update_questions(call):
         out[page] = t
     for page, t in out.items():
         page.write_text(t)
+    fp = ROOT / "friday-call/index.html"
+    ft = fp.read_text()
+    if ft.count(Q_START) != 1 or ft.count(Q_END) != 1:
+        sys.exit("friday-call/index.html: call-topic markers not found")
+    fblock = Q_START + '<p class="call">' + html.escape(call["title"], quote=False) + '</p>' + Q_END
+    fp.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: fblock, ft, flags=re.S))
     print(f"Question pages: {len(pages)} show '{call['title']}'")
 
 
@@ -159,7 +165,7 @@ def main():
         alt=e(f"Weekly Live Call, {full}: {call['title']}"),
         heading="A live call every Friday", label="This week:",
         title=e(call['title']), excerpt=e(call['excerpt']),
-        cta="Get the link")
+        cta="How the Friday call works")
     if a.release_thumb:
         rel_img = f"/assets/release-thumb.jpg?v={datetime.date.today().isoformat()}"
     elif rel.get("thumb", "").startswith("https://"):
