@@ -246,6 +246,16 @@ dl.faq dd{margin:0}
       </ol>
     </div>
 
+    <h2>Or let me ask you the questions</h2>
+
+    <div class="video" data-yt="FY7lUJBWg3g" data-label="Asking for help">
+      <button type="button" aria-label="Play the guided release: Asking for help">
+        <img loading="lazy" src="/assets/release-why-is-it-so-hard-to-ask-for-help.jpg" width="960" height="540" alt="">
+        <span class="play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <p class="fine"><a href="https://www.youtube.com/watch?v=FY7lUJBWg3g">Watch on YouTube</a></p>
+
     <h2>What this looks like in the work</h2>
     <p>One of my clients had a pattern of neediness and dependency that kept coming up, and with it a helpless feeling.</p>
     <p>We welcomed the helplessness instead of fighting it. By the end, the client said kindness is powerful, and that they weren't helpless at all.</p>
@@ -298,5 +308,20 @@ dl.faq dd{margin:0}
     <p>© 2019–2026 Working from the Heart</p>
   </div>
 </footer>
+<script>
+(() => {
+  document.querySelectorAll('.video').forEach(v => {
+    v.querySelector('button').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+      f.title = `Guided release: ${v.dataset.label}`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      v.replaceChildren(f);
+    });
+  });
+})();
+</script>
 </body>
 </html>
