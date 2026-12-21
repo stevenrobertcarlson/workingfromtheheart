@@ -248,6 +248,16 @@ dl.faq dd{margin:0}
     </div>
 
 
+    <h2>Or let me ask you the questions</h2>
+
+    <div class="video" data-yt="H7jKNEq3B4k" data-label="Caring what people think">
+      <button type="button" aria-label="Play the guided release: Caring what people think">
+        <img loading="lazy" src="/assets/release-why-do-i-care-what-people-think.jpg" width="960" height="540" alt="">
+        <span class="play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <p class="fine"><a href="https://www.youtube.com/watch?v=H7jKNEq3B4k">Watch on YouTube</a></p>
+
     <h2>What this looks like in the work</h2>
     <p>One of my clients was working on something she couldn't do yet, and it made her angry. Under the anger was wanting to break through. Under that was self-blame, the kind that says you should have tried harder.</p>
     <p>"Whose voice is that?" I asked.</p>
@@ -281,7 +291,7 @@ dl.faq dd{margin:0}
       <li><a class="pill" href="/questions/feeling-misunderstood/">Why do I feel misunderstood?</a></li>
       <li><a class="pill" href="/questions/why-am-i-so-hard-on-myself/">Why am I so hard on myself?</a></li>
       <li><a class="pill" href="/questions/how-to-let-go-of-shame/">How do I let go of shame?</a></li>
-      <li><a class="pill" href="/questions/behind-in-life/">Why do I feel behind in life?</a></li>
+      <li><a class="pill" href="/questions/why-do-i-take-things-personally/">Why do I take things personally?</a></li>
       <li><a class="pill" href="/questions/walking-on-eggshells/">How do I stop walking on eggshells?</a></li>
     </ul>
     <p class="fine" style="margin-top:48px">The Sedona Method does not treat, diagnose, cure, or provide advice regarding any physical or mental illness. It is not a substitute for competent medical attention. Seek assistance from a qualified medical practitioner if experiencing symptoms. If you are in crisis, please seek immediate professional help.</p>
@@ -304,5 +314,20 @@ dl.faq dd{margin:0}
     <p>© 2019–2026 Working from the Heart</p>
   </div>
 </footer>
+<script>
+(() => {
+  document.querySelectorAll('.video').forEach(v => {
+    v.querySelector('button').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+      f.title = `Guided release: ${v.dataset.label}`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      v.replaceChildren(f);
+    });
+  });
+})();
+</script>
 </body>
 </html>
