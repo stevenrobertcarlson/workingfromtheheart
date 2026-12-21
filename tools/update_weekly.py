@@ -7,6 +7,9 @@ Usage, from the repo root:
 
 tools/weekly.json holds, for each week:
   call:      title, date, excerpt, url
+             notice (optional): {"after", "headline", "next"}. While call.date equals after, it replaces the topic on
+             the home tile, question pages, Friday call page and support page, and the
+             tile shows assets/call-notice.jpg. A new call.date switches it off by itself.
   release:   title, excerpt, thumb, url
              excerpt = the italic blurb under "This week:", about as long as the lede on the
              release landing page (20 to 25 words)
@@ -75,11 +78,23 @@ S_LINE = ('<p style="margin:0;font-size:18px;color:#555">This week:</p>'
           'font-style:italic;letter-spacing:-0.01em;color:#0f4c5c;text-wrap:balance">{title}</p>')
 
 
+def notice_for(call):
+    """The notice applies only while call.date is the call it was written after."""
+    note = call.get("notice")
+    return note if note and note.get("after") == call["date"] else None
+
+
 def update_questions(call):
     """Write the current call topic into every question page."""
     if not call["title"].strip():
         sys.exit("weekly.json: call.title is blank; nothing changed")
-    block = Q_START + Q_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
+    note = notice_for(call)
+    esc = lambda v: html.escape(v, quote=False)
+    if note:
+        line = f'<p style="margin:14px 0 0">{esc(note["headline"])}. {esc(note["next"])}.</p>'
+    else:
+        line = Q_LINE.format(title=esc(call["title"]))
+    block = Q_START + line + Q_END
     pages = sorted((ROOT / "questions").glob("*/index.html"))
     out = {}
     for page in pages:
@@ -97,7 +112,11 @@ def update_questions(call):
     ft = fp.read_text()
     if ft.count(Q_START) != 1 or ft.count(Q_END) != 1:
         sys.exit("friday-call/index.html: call-topic markers not found")
-    fblock = Q_START + '<p class="call">' + html.escape(call["title"], quote=False) + '</p>' + Q_END
+    fblock = Q_START + '<p class="call">' + esc(note["next"] if note else call["title"]) + '</p>' + Q_END
+    label = esc(note["headline"]) if note else "This week:"
+    ft, n = re.subn(r'<p class="label">.*?</p>', lambda m: f'<p class="label">{label}</p>', ft)
+    if n != 1:
+        sys.exit("friday-call/index.html: call label not found")
     fp.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: fblock, ft, flags=re.S))
     print(f"Question pages: {len(pages)} show '{call['title']}'")
 
@@ -108,7 +127,14 @@ def update_support(call, repo):
     t = page.read_text()
     if t.count(Q_START) != 1 or t.count(Q_END) != 1:
         sys.exit(f"{page}: call-topic markers not found; support page not changed")
-    block = Q_START + S_LINE.format(title=html.escape(call["title"], quote=False)) + Q_END
+    note = notice_for(call)
+    esc = lambda v: html.escape(v, quote=False)
+    if note:
+        line = S_LINE.replace("This week:", esc(note["headline"])).replace("font-style:italic;", "")
+        line = line.format(title=esc(note["next"]))
+    else:
+        line = S_LINE.format(title=esc(call["title"]))
+    block = Q_START + line + Q_END
     page.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: block, t, flags=re.S))
     print(f"Support page shows '{call['title']}'; push the support repo")
 
@@ -166,6 +192,14 @@ def main():
         heading="A live call every Friday", label="This week:",
         title=e(call['title']), excerpt=e(call['excerpt']),
         cta="How the Friday call works")
+    note = notice_for(call)
+    if note:
+        call_html = TILE.format(
+            url=e(call["url"]), img=f"/assets/call-notice.jpg?v={datetime.date.today().isoformat()}",
+            alt=e(f"{note['headline']}. {note['next']}."),
+            heading="A live call every Friday", label=e(note["headline"]), title="",
+            excerpt=e(f"{note['next']}. See you then."),
+            cta="How the Friday call works").replace(" <em></em>", "")
     if a.release_thumb:
         rel_img = f"/assets/release-thumb.jpg?v={datetime.date.today().isoformat()}"
     elif rel.get("thumb", "").startswith("https://"):
