@@ -7,7 +7,7 @@
 <script>document.addEventListener('click',(e)=>{const a=e.target.closest('a[href]'),v=e.target.closest('.video button');if(a){const host=new URL(a.href).hostname;const name=host==='tidycal.com'?'booking_click':host==='heartbeat.workingfromtheheart.com'?'heartbeat_click':'';if(name)gtag('event',name,{link_url:a.href})}if(v)gtag('event','video_play',{video_title:v.closest('.video').dataset.label})},true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://workingfromtheheart.com/about/", "url": "https://workingfromtheheart.com/about/", "name": "About Steven Robert Carlson | Releasing Coach", "description": "Steven Robert Carlson is a releasing coach. One-on-one releasing sessions on Zoom and a live call every Friday.", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "mainEntity": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "email": "steven@workingfromtheheart.com", "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://workingfromtheheart.com/about/", "url": "https://workingfromtheheart.com/about/", "name": "About Steven Robert Carlson | Releasing Coach", "description": "Steven Robert Carlson is a releasing coach. One-on-one releasing sessions on Zoom and a live call every Friday.", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "mainEntity": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
 <style>
 :root{
   --teal:#14b8a6;--head-teal:#0f4c5c;--hover:#0b3b47;
@@ -218,6 +218,7 @@ dl.faq dd{margin:0}
   .band{padding-block:72px}
 }
 </style>
+<script defer src="/assets/email.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -267,7 +268,7 @@ dl.faq dd{margin:0}
     <p>Since 2020 I've run the <a href="https://releasing.community">Releasing Community</a>, a peer community for people who practice releasing.</p>
 
     <h2>Contact</h2>
-    <p><a href="mailto:steven@workingfromtheheart.com">steven@workingfromtheheart.com</a></p>
+    <p><span data-mail>steven, at workingfromtheheart.com</span></p>
   </div>
 </main>
 <footer class="wrap foot">
@@ -280,6 +281,7 @@ dl.faq dd{margin:0}
     <a href="/heartbeat/">Heartbeat</a>
     <a href="/faq/">Questions</a>
     <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
   </nav>
   <div class="legal">
     <p>"Sedona Method" is a registered trademark of Sedona Training Associates.</p>

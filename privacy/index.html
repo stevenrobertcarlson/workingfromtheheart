@@ -7,7 +7,7 @@
 <script>document.addEventListener('click',(e)=>{const a=e.target.closest('a[href]'),v=e.target.closest('.video button');if(a){const host=new URL(a.href).hostname;const name=host==='tidycal.com'?'booking_click':host==='heartbeat.workingfromtheheart.com'?'heartbeat_click':'';if(name)gtag('event',name,{link_url:a.href})}if(v)gtag('event','video_play',{video_title:v.closest('.video').dataset.label})},true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/privacy/", "url": "https://workingfromtheheart.com/privacy/", "name": "What Happens to What You Share | Working from the Heart", "description": "What Working from the Heart collects, why, who sees it, and how to have it deleted, in plain words.", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "email": "steven@workingfromtheheart.com", "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/privacy/", "url": "https://workingfromtheheart.com/privacy/", "name": "What Happens to What You Share | Working from the Heart", "description": "What Working from the Heart collects, why, who sees it, and how to have it deleted, in plain words.", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
 <style>
 :root{
   --teal:#14b8a6;--head-teal:#0f4c5c;--hover:#0b3b47;
@@ -214,6 +214,7 @@ dl.faq dd{margin:0}
   .band{padding-block:72px}
 }
 </style>
+<script defer src="/assets/email.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -239,7 +240,7 @@ dl.faq dd{margin:0}
     <h2>The Friday call</h2>
     <p>The Friday call is a group call, and it's recorded. Everyone there can hear what you say.</p>
     <p>I use Zoom's spotlight, so I'm the only one on camera in the recording. If you speak, your voice is in it, and so is your name if I say it. You can also listen without speaking, or change the name Zoom shows.</p>
-    <p>The replay goes to people on my call list and into Heartbeat, my membership library. I don't post it in public, but anyone with the link can watch it. Through January 10, past calls are open to anyone too. From January 11, each new replay is open for a week, and then it's for members only.</p>
+    <p>The replay goes to people on my call list and into Heartbeat, my paid membership library. I don't post it in public, but anyone with the link can watch it. Through January 10, past calls are open to anyone too. From January 11, each new replay is open for a week, and then it's for members only.</p>
     <p>I keep a transcript of each call. AI helps me add the timestamps and see what people bring from week to week.</p>
     <p>Sometimes I tell a story from a Friday call on this site or in an email. I leave out names and anything that points to you.</p>
     <h2>What I post in public</h2>
@@ -253,13 +254,17 @@ dl.faq dd{margin:0}
     <h2>Booking and paying</h2>
     <p>TidyCal handles bookings, Stripe handles payments, and GroupApp runs Heartbeat. I never see your full card number.</p>
     <h2>This website</h2>
-    <p>You can read this site without telling me who you are. Google Analytics counts visits, here and on the Heartbeat sales page, and which buttons, videos and signup forms get used. It uses cookies. If you're in the EU or UK, it stays off here until you say yes. <button type="button" style="font:inherit;color:#1c7c7d;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer" onclick="wfthCookieChoice()">Change your cookie choice</button></p>
+    <p>You can read this site without telling me who you are. Google Analytics counts visits, here and on the Heartbeat sales page, and which buttons, videos and signup forms get used. It uses cookies, and Google may also collect information about your visits to other sites. If you're in the EU or UK, it stays off here until you say yes. <button type="button" style="font:inherit;color:#1c7c7d;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer" onclick="wfthCookieChoice()">Change your cookie choice</button></p>
     <p>Videos come from YouTube, which sets no cookies until you press play. Fonts come from Google. The email signup pages use Google's reCAPTCHA to keep bots out.</p>
+    <p>Some browsers send a "Do Not Track" signal. This site doesn't respond to it.</p>
     <h2>See it, fix it or delete it</h2>
     <p>Ask me what I have about you. I'll show you, correct it, or delete your email address, session recordings, transcripts and summaries.</p>
     <p>If you live in the UK or the EU, the law gives you further rights over your data, and you can complain to your data protection authority.</p>
-    <p>Write to me at <a href="mailto:steven@workingfromtheheart.com">steven@workingfromtheheart.com</a>. I'm the one who reads it.</p>
-    <p class="fine">Last updated December 2026</p>
+    <p>Write to me at <span data-mail>steven, at workingfromtheheart.com</span>. I'm the one who reads it.</p>
+    <h2>When this page changes</h2>
+    <p>I'll change the date below. If the change affects what happens to something you've already shared, I'll email you before it takes effect.</p>
+    <p>The terms for sessions, calls and membership are on the <a href="/terms/">terms page</a>.</p>
+    <p class="fine">In effect since December 22, 2026</p>
   </div>
 </main>
 <footer class="wrap foot">
@@ -272,6 +277,7 @@ dl.faq dd{margin:0}
     <a href="/heartbeat/">Heartbeat</a>
     <a href="/faq/">Questions</a>
     <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
   </nav>
   <div class="legal">
     <p>"Sedona Method" is a registered trademark of Sedona Training Associates.</p>
