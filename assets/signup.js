@@ -21,7 +21,7 @@
     widget = grecaptcha.render('rc', {
       sitekey: SITEKEY,
       size: 'invisible',
-      callback: () => { clearTimeout(timer); form.submit(); },
+      callback: () => { clearTimeout(timer); window.gtag?.('event', 'signup_submit', { form_name: 'friday_call' }); form.submit(); },
       'error-callback': () => fail('Verification failed. Please try again.'),
       'expired-callback': reset,
     });
