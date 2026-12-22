@@ -14,7 +14,7 @@
   function choose(yes) {
     document.cookie = 'wfth_consent=' + (yes ? 'yes' : 'no') + '; Max-Age=15552000; Path=/; SameSite=Lax; Secure' + site;
     window[off] = !yes || optedOut;
-    if (yes) { if (!optedOut && window.gtag) window.gtag('event', 'page_view'); return; }
+    if (yes) { if (europe && !optedOut) location.reload(); return; } // reload so Analytics starts normally
     for (const c of document.cookie.split('; ')) {
       const name = c.split('=')[0];
       if (/^_ga(_|$)/.test(name)) for (const d of ['', site]) document.cookie = name + '=; Max-Age=0; Path=/' + d;
