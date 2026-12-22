@@ -212,18 +212,6 @@ dl.faq dd{margin:0}
   .section{padding-block:72px}
   .band{padding-block:72px}
 }
-/* signup form */
-.signup{margin-top:36px;display:grid;gap:16px;max-width:560px}
-.signup > label{font-weight:600;margin-bottom:-8px}
-.signup input[type=email]{width:100%;height:56px;padding:0 24px;font:400 20px var(--font);color:var(--ink);border:1px solid var(--line);border-radius:32px;background:#fff}
-.signup input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.consent{display:flex;gap:14px;align-items:flex-start}
-.consent input{flex:0 0 24px;width:24px;height:24px;margin:2px 0 0;accent-color:var(--head-teal)}
-.consent label{font-size:16px;line-height:1.4}
-.signup .btn:disabled{opacity:.7;cursor:default}
-.signup .status{margin:0;font-size:16px}
-.signup .status.error{color:#b3261e;font-weight:600}
-.signup .status:empty,#rc:empty{display:none}
 </style>
 </head>
 <body>
@@ -283,16 +271,10 @@ dl.faq dd{margin:0}
     <p>Or keep your camera off and answer the questions along with us.</p>
     <p>Fridays at 9:00 a.m. Pacific (5 p.m. UK), on Zoom.</p>
     <!-- call-topic:start --><p style="margin:14px 0 0">No call on December 25. Next call: Friday, January 1.</p><!-- call-topic:end -->
-    <form class="signup" style="margin-top:24px" id="optin" method="post" action="https://sendfox.com/form/3zp5j6/1gkde2">
-      <label for="email">Your email</label>
-      <input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" aria-describedby="status">
-      <div class="consent"><input type="checkbox" id="consent" name="gdpr" value="1" required aria-describedby="status"><label for="consent">Yes, send me the call link, replays, and emails from Working from the Heart</label></div>
-      <input type="hidden" name="a_password" value="">
-      <div id="rc"></div>
-      <button class="btn" type="submit">Send me the Friday call link and replay</button>
-      <p class="status" id="status" role="status"></p>
-    </form>
-    <a class="text-link" href="/friday-call/">How the Friday call works, and who hears the recording</a>
+    <div class="cta-stack" style="margin-top:24px">
+      <a class="btn" href="https://support.workingfromtheheart.com/">Send me the Friday call link and replay</a>
+      <a class="text-link" href="/friday-call/">How the Friday call works</a>
+    </div>
 
     <h2>Work with me one-on-one</h2>
     <div class="dark" style="margin-top:24px">
@@ -346,6 +328,5 @@ dl.faq dd{margin:0}
   });
 })();
 </script>
-<script src="/assets/signup.js" defer></script>
 </body>
 </html>
