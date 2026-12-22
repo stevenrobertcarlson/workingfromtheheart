@@ -6,7 +6,7 @@
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','294121365918547');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=294121365918547&ev=PageView&noscript=1"></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/friday-call/", "url": "https://workingfromtheheart.com/friday-call/", "name": "The Friday call | Working from the Heart", "description": "A free live releasing call on Zoom every Friday at 9:00 a.m. Pacific with Steven Robert Carlson. What happens on the call, and who can hear the recording.", "dateModified": "2026-12-21", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "author": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "email": "steven@workingfromtheheart.com", "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/friday-call/", "url": "https://workingfromtheheart.com/friday-call/", "name": "The Friday call | Working from the Heart", "description": "A free live releasing call on Zoom every Friday at 9:00 a.m. Pacific with Steven Robert Carlson. What happens on the call, and who can hear the recording.", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "author": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "email": "steven@workingfromtheheart.com", "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
 <style>
 :root{
   --teal:#14b8a6;--head-teal:#0f4c5c;--hover:#0b3b47;
@@ -212,6 +212,18 @@ dl.faq dd{margin:0}
   .section{padding-block:72px}
   .band{padding-block:72px}
 }
+/* signup form */
+.signup{margin-top:36px;display:grid;gap:16px;max-width:560px}
+.signup > label{font-weight:600;margin-bottom:-8px}
+.signup input[type=email]{width:100%;height:56px;padding:0 24px;font:400 20px var(--font);color:var(--ink);border:1px solid var(--line);border-radius:32px;background:#fff}
+.signup input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.consent{display:flex;gap:14px;align-items:flex-start}
+.consent input{flex:0 0 24px;width:24px;height:24px;margin:2px 0 0;accent-color:var(--head-teal)}
+.consent label{font-size:16px;line-height:1.4}
+.signup .btn:disabled{opacity:.7;cursor:default}
+.signup .status{margin:0;font-size:16px}
+.signup .status.error{color:#b3261e;font-weight:600}
+.signup .status:empty,#rc:empty{display:none}
 </style>
 </head>
 <body>
@@ -237,32 +249,38 @@ dl.faq dd{margin:0}
       <p class="label">No call on December 25</p>
       <!-- call-topic:start --><p class="call">Next call: Friday, January 1</p><!-- call-topic:end -->
     </div>
-    <div class="cta-stack">
-      <a class="btn" href="https://support.workingfromtheheart.com/">Send me the Friday call link and replay</a>
-    </div>
-    <p class="fine">I'll email you the Zoom link before each call and the replay after it.</p>
+    <form class="signup" id="optin" method="post" action="https://sendfox.com/form/3zp5j6/1gkde2">
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" aria-describedby="status">
+      <div class="consent"><input type="checkbox" id="consent" name="gdpr" value="1" required aria-describedby="status"><label for="consent">Yes, send me the call link, replays, and emails from Working from the Heart</label></div>
+      <input type="hidden" name="a_password" value="">
+      <div id="rc"></div>
+      <button class="btn" type="submit">Send me the Friday call link and replay</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <p class="fine">I’ll email you the Zoom link before each call and the replay after it.</p>
 
     <h2>How the hour goes</h2>
     <p>We start with a release together. I ask the questions, and everyone answers for themselves, out loud or in silence.</p>
-    <p>Then I ask who'd like to work. One person raises a hand and tells me what's going on, as much or as little as they like. I ask them simple questions, and we follow what comes up. Everyone else can answer the same questions about their own trouble.</p>
-    <p>Somebody else's trouble can turn out to be yours, in a different coat.</p>
+    <p>Then I ask who’d like to work. One person raises a hand and tells me what’s going on, as much or as little as they like. I ask them simple questions, and we follow what comes up. Everyone else can answer the same questions about their own trouble.</p>
+    <p>Somebody else’s trouble can turn out to be yours, in a different coat.</p>
 
-    <h2>You don't have to say a word</h2>
+    <h2>You don’t have to say a word</h2>
     <p>You can keep your camera off and your microphone muted for the whole hour. Listening is a full way to take part. So is watching the replay later in the week, when the house is quiet.</p>
 
     <h2>Who hears what</h2>
-    <p>The call is recorded. Here's what that means, before you decide to join.</p>
+    <p>The call is recorded. Here’s what that means, before you decide to join.</p>
     <ul class="plain">
-      <li>I use Zoom's spotlight, so the recording shows my camera and nobody else's.</li>
+      <li>I use Zoom’s spotlight, so the recording shows my camera and nobody else’s.</li>
       <li>If you speak, your voice is on the recording, and your name too if I say it. You can change the name Zoom shows before you come in.</li>
-      <li>The replay goes to people on my Friday call list and into Heartbeat, my membership library. I don't post it in public.</li>
-      <li>Through January 10, past calls in Heartbeat are open to anyone. From January 11, each new replay is open for a week, then it's for members only.</li>
+      <li>The replay goes to people on my Friday call list and into Heartbeat, my membership library. I don’t post it in public.</li>
+      <li>Through January 10, past calls in Heartbeat are open to anyone. From January 11, each new replay is open for a week, then it’s for members only.</li>
       <li>When I tell a story from a call on this site, I leave out names and anything that points to you.</li>
     </ul>
     <p>More in <a href="/privacy/">what happens to what you share</a>.</p>
 
     <h2>Keeping it free</h2>
-    <p>I don't charge for Fridays, and I'd like to keep it that way. <a href="/heartbeat/">Heartbeat</a> members make that possible, and in return they get every past call and release.</p>
+    <p>I don’t charge for Fridays, and I’d like to keep it that way. <a href="/heartbeat/">Heartbeat</a> members make that possible, and in return they get every past call and release.</p>
 
     <h2>Want the whole hour?</h2>
     <p>On Friday the hour is shared among the people who raise their hands. A <a href="/breakthrough-session/">Breakthrough Session</a> is one private hour on one thing of yours.</p>
@@ -280,10 +298,11 @@ dl.faq dd{margin:0}
     <a href="/privacy/">Privacy</a>
   </nav>
   <div class="legal">
-    <p>"Sedona Method" is a registered trademark of Sedona Training Associates.</p>
+    <p>“Sedona Method” is a registered trademark of Sedona Training Associates.</p>
     <p>Steven Robert Carlson is a certified Sedona Method coach and is not affiliated with Sedona Training Associates.</p>
     <p>© 2019–2026 Working from the Heart</p>
   </div>
 </footer>
+<script src="/assets/signup.js" defer></script>
 </body>
 </html>

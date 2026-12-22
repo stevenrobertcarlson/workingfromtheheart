@@ -19,6 +19,10 @@
   "heartbeat": {
     "support_calls": 56,
     "releases": 67,
+    "offer": {
+      "text": "Join by January 10, $600 for the year",
+      "through": "2027-01-10"
+    },
     "url": "/heartbeat/"
   }
 }

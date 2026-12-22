@@ -51,9 +51,34 @@ HEARTBEAT = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-directio
 <a href="{url}" style="display:block"><img loading="lazy" src="/assets/heartbeat-door.jpg" width="1440" height="810" alt="An arched door held open, with warm light falling across the floor" style="width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:32px;display:block;border:1px solid #b0bec5"></a>
 <h3 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#0f4c5c"><a href="{url}" style="color:inherit;text-decoration:none">Heartbeat Membership</a></h3>
 <p style="margin:10px 0 0;font-size:19px"><strong>{calls} support calls</strong> and <strong>{releases} guided releases</strong> so far</p>
-<p style="margin:10px 0 0;font-size:17px;color:#555;font-style:italic">It's two in the morning and something's eating at you. Press play and let go with us. Your membership helps keep the Friday call free.</p>
-<a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">About Heartbeat</a>
+<p style="margin:10px 0 0;font-size:17px;color:#555;font-style:italic">It's three in the morning and something's eating at you. Press play and let go with us. Your membership helps keep the Friday call free.</p>
+<a class="card-link" href="{url}" style="margin-top:auto;padding:8px 0;color:#0f4c5c;font-weight:600">{cta}</a>
 </div>"""
+
+
+SCHEDULE = '<p style="margin:10px 0 0;font-size:19px">Fridays at 9:00 a.m. Pacific, on Zoom</p>\n'
+
+
+def with_schedule(tile):
+    """Put the weekly call time under the Friday tile's heading."""
+    return tile.replace("</h3>\n", "</h3>\n" + SCHEDULE, 1)
+
+
+def heartbeat_cta(hb):
+    """The offer text shows through its last day, then the link goes back to normal."""
+    offer = hb.get("offer")
+    if offer and datetime.date.today().isoformat() <= offer["through"]:
+        return offer["text"]
+    return "About Heartbeat"
+
+
+def smart(markup):
+    """Curly quotes and apostrophes in visible text; tags and attributes are left alone."""
+    def fix(m):
+        s = m.group(1).replace("&quot;", '"')
+        s = re.sub(r'(^|[\s(])"', "\\1\u201c", s).replace('"', "\u201d").replace("'", "\u2019")
+        return ">" + s + "<"
+    return re.sub(r">([^<>]+)<", fix, markup)
 
 
 def long_date(iso):
@@ -117,7 +142,7 @@ def update_questions(call):
     ft, n = re.subn(r'<p class="label">.*?</p>', lambda m: f'<p class="label">{label}</p>', ft)
     if n != 1:
         sys.exit("friday-call/index.html: call label not found")
-    fp.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: fblock, ft, flags=re.S))
+    fp.write_text(re.sub(re.escape(Q_START) + ".*?" + re.escape(Q_END), lambda m: smart(fblock), ft, flags=re.S))
     print(f"Question pages: {len(pages)} show '{call['title']}'")
 
 
@@ -214,13 +239,13 @@ def main():
         cta="Get this week's release")
     hb = data["heartbeat"]
     hb_html = HEARTBEAT.format(
-        url=e(hb["url"]), calls=int(hb["support_calls"]), releases=int(hb["releases"]))
+        url=e(hb["url"]), calls=int(hb["support_calls"]), releases=int(hb["releases"]), cta=e(heartbeat_cta(hb)))
 
     idx = ROOT / "index.html"
     t = idx.read_text()
-    t = replace_block(t, "call", call_html)
-    t = replace_block(t, "release", rel_html)
-    t = replace_block(t, "heartbeat", hb_html)
+    t = replace_block(t, "call", smart(with_schedule(call_html)))
+    t = replace_block(t, "release", smart(rel_html))
+    t = replace_block(t, "heartbeat", smart(hb_html))
     update_heartbeat_page(hb)
     today = datetime.date.today().isoformat()
     t = re.sub(r'("@id": "https://workingfromtheheart.com/", .*?"dateModified": ")\d{4}-\d{2}-\d{2}',
