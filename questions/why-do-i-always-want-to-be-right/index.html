@@ -7,7 +7,7 @@
 <script>document.addEventListener('click',(e)=>{const a=e.target.closest('a[href]'),v=e.target.closest('.video button');if(a){const host=new URL(a.href).hostname;const name=host==='tidycal.com'?'booking_click':host==='heartbeat.workingfromtheheart.com'?'heartbeat_click':'';if(name)gtag('event',name,{link_url:a.href})}if(v)gtag('event','video_play',{video_title:v.closest('.video').dataset.label})},true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/questions/why-do-i-always-want-to-be-right/", "url": "https://workingfromtheheart.com/questions/why-do-i-always-want-to-be-right/", "name": "Why Do I Always Want to Be Right?", "description": "Always need to be right? What's under the need, and a simple practice you can try right now.", "dateModified": "2026-12-21", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "author": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://workingfromtheheart.com/questions/why-do-i-always-want-to-be-right/", "url": "https://workingfromtheheart.com/questions/why-do-i-always-want-to-be-right/", "name": "Why Do I Always Want to Be Right?", "description": "Always need to be right? What's under the need, and a simple practice you can try right now.", "dateModified": "2026-12-24", "isPartOf": {"@id": "https://workingfromtheheart.com/#website"}, "author": {"@id": "https://workingfromtheheart.com/about/#steven"}}, {"@type": "WebSite", "@id": "https://workingfromtheheart.com/#website", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/"}, {"@type": "Person", "@id": "https://workingfromtheheart.com/about/#steven", "name": "Steven Robert Carlson", "url": "https://workingfromtheheart.com/about/", "jobTitle": "Releasing coach", "sameAs": ["https://stevenrobertcarlson.co", "https://insighttimer.com/StevenCarlson", "https://www.linkedin.com/in/stevenrobertcarlson/", "https://substack.com/@stevenrobertcarlson", "https://stevenrobertcarlson.medium.com/", "https://www.facebook.com/StevenRobertCarlson/"]}, {"@type": "ProfessionalService", "@id": "https://workingfromtheheart.com/#business", "name": "Working from the Heart", "url": "https://workingfromtheheart.com/", "sameAs": ["https://www.youtube.com/@Working-from-the-Heart"], "founder": {"@id": "https://workingfromtheheart.com/about/#steven"}}]}</script>
 <style>
 :root{
   --teal:#14b8a6;--head-teal:#0f4c5c;--hover:#0b3b47;
@@ -260,6 +260,16 @@ dl.faq dd{margin:0}
       <p class="soft" style="font-size:17px;margin-top:24px">You can still have a view. You just won't need the last word.</p>
     </div>
 
+    <h2>Or let me ask you the questions</h2>
+
+    <div class="video" data-yt="7evcxyHOVh8" data-label="Needing to be right">
+      <button type="button" aria-label="Play the guided release: Needing to be right">
+        <img loading="lazy" src="/assets/release-why-do-i-always-want-to-be-right.jpg" width="960" height="540" alt="">
+        <span class="play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <p class="fine"><a href="https://www.youtube.com/watch?v=7evcxyHOVh8">Watch on YouTube</a></p>
+
     <h2>What this looks like in the work</h2>
     <p>A client told me they wanted to do everything right.</p>
     <p>We stayed with the wanting, not with what had gone wrong. Afterward the client said they could see it was just the way their mind goes.</p>
@@ -319,6 +329,21 @@ dl.faq dd{margin:0}
     <p>© 2019–2026 Working from the Heart</p>
   </div>
 </footer>
+<script>
+(() => {
+  document.querySelectorAll('.video').forEach(v => {
+    v.querySelector('button').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+      f.title = `Guided release: ${v.dataset.label}`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      v.replaceChildren(f);
+    });
+  });
+})();
+</script>
 <script src="/assets/signup.js" defer></script>
 </body>
 </html>
