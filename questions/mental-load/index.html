@@ -332,7 +332,7 @@ dl.faq dd{margin:0}
   document.querySelectorAll('.video').forEach(v => {
     v.querySelector('button').addEventListener('click', () => {
       const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=en`;
       f.title = `Guided release: ${v.dataset.label}`;
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.referrerPolicy = 'strict-origin-when-cross-origin';
