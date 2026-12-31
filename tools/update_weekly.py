@@ -56,7 +56,7 @@ HEARTBEAT = """<div style="flex:1 1 300px;min-width:0;display:flex;flex-directio
 </div>"""
 
 
-SCHEDULE = '<p style="margin:10px 0 0;font-size:19px">Fridays at 9:00 a.m. Pacific, on Zoom</p>\n'
+SCHEDULE = '<p style="margin:10px 0 0;font-size:19px">9:00 a.m. Pacific, on Zoom</p>\n'
 
 
 def with_schedule(tile):
